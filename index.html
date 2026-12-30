@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Handyman Quote Maker: 10 jobs</title>
+<meta name="description" content="Free quote maker for handymen. Pick a job, set your rate, and get a quote that says what is not included.">
+<meta property="og:title" content="Free Handyman Quote Maker">
+<meta property="og:description" content="Pick a job, set your rate, and get a quote that says what is not included. No sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cutture.github.io/handyman-quote-maker/">
+<meta property="og:image" content="https://cutture.github.io/handyman-quote-maker/cover.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%231d4e89'/%3E%3Cpath d='M9 9h14M9 16h14M9 23h8' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+<style>
+:root{--ink:#1b2328;--soft:#56626a;--line:#d5dadd;--paper:#fff;--bench:#eef1f2;--blue:#1d4e89;--red:#b3261e;
+--head:"Bahnschrift","Avenir Next Condensed","Roboto Condensed","Arial Narrow",sans-serif;--body:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bench);color:var(--ink);font:16px/1.5 var(--body)}
+h1,h2,h3{font-family:var(--head);line-height:1.15;margin:0}
+.top{background:var(--blue);color:#fff;padding:18px 24px}
+.top h1{font-size:28px}.top p{margin:4px 0 0;max-width:70ch}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;max-width:1360px;margin:0 auto;padding:24px}
+section{margin-bottom:28px}
+section>h2{font-size:21px;border-bottom:3px solid var(--blue);padding-bottom:6px;margin-bottom:14px}
+label{display:block;font-size:14px;font-weight:600}
+input,textarea,select{width:100%;font:16px/1.5 var(--body);color:inherit;background:#fff;border:1px solid #8b979e;border-radius:4px;padding:9px 10px;margin-top:3px;min-height:44px}
+textarea{resize:vertical;min-height:92px}
+input[type=checkbox]{width:22px;height:22px;min-height:0;margin:0 8px 0 0;vertical-align:middle}
+:focus-visible{outline:3px solid #f0a500;outline-offset:1px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.full{grid-column:1/-1}
+button{font:600 16px var(--body);min-height:44px;border-radius:4px;border:2px solid var(--blue);background:#fff;color:var(--blue);padding:8px 16px;cursor:pointer}
+button.main{background:var(--blue);color:#fff}button.drop{border-color:var(--red);color:var(--red)}
+.add{display:flex;gap:10px;align-items:end}.add label{flex:1}
+.job{background:#fff;border:1px solid var(--line);padding:16px;margin-top:14px}
+.job header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.job h3{font-size:19px}
+.lic{color:var(--red);font-size:14px;margin:0 0 10px}
+.hint{font-size:14px;color:var(--soft);margin:6px 0 0}
+.preview{position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow:auto}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.quote{background:var(--paper);padding:36px;border:1px solid var(--line);font-size:14px}
+.qhead{display:flex;justify-content:space-between;gap:20px;border-bottom:3px solid var(--ink);padding-bottom:12px;margin-bottom:14px}
+.qhead h2{font-size:25px;overflow-wrap:anywhere}.qhead div:last-child{text-align:right}
+.quote p{margin:0 0 4px;white-space:pre-line;overflow-wrap:anywhere}
+.qjob{border-bottom:1px solid var(--line);padding:14px 0}
+.qjob .row{display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+.qjob h3{font-size:18px;break-after:avoid}.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.qjob h4{margin:8px 0 2px;font-size:13px}.qjob h4.no{color:var(--red)}
+.quote ul{margin:0;padding-left:18px}.quote li{break-inside:avoid;overflow-wrap:anywhere}
+.tot{margin:14px 0 14px auto;width:min(340px,100%);border-collapse:collapse}
+.tot td{padding:4px 0}.tot td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.tot .big td{font:700 20px var(--head);border-top:2px solid var(--ink);padding-top:8px}
+.sign{display:grid;grid-template-columns:2fr 1fr;gap:24px;margin-top:44px;break-inside:avoid}
+.sign div{border-top:1px solid var(--ink);padding-top:4px;font-size:13px}
+details{border-top:1px solid var(--line);margin-top:12px;padding-top:4px}summary{cursor:pointer;font-weight:600;color:var(--blue);min-height:44px;padding:10px 0}
+.foot{max-width:1360px;margin:0 auto;padding:0 24px 28px;font-size:15px}.foot a{color:var(--blue)}
+.phone{display:none}#nosave{margin:12px 24px 0}#said{margin:0 0 10px;font-size:15px}#said:empty{display:none}
+.empty{padding:30px 0;color:var(--soft)}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr);padding:16px}.preview{position:static;max-height:none}.quote{padding:20px}.foot{padding:0 16px 100px}.phone{display:flex;justify-content:space-between;align-items:center;gap:12px;position:fixed;inset:auto 0 0;background:#fff;border-top:2px solid var(--blue);padding:8px 16px calc(8px + env(safe-area-inset-bottom));z-index:2}.phone a{background:var(--blue);color:#fff;font-weight:600;text-decoration:none;border-radius:4px;padding:10px 18px;min-height:44px}.phone strong{font-size:18px}}
+@media(max-width:480px){.grid{grid-template-columns:minmax(0,1fr)}.add{flex-direction:column;align-items:stretch}.qhead{flex-direction:column}.qhead div:last-child{text-align:left}}
+@media print{@page{margin:14mm}body{background:#fff}.top,.edit,.bar,.phone,.foot,#said,#nosave{display:none!important}.wrap{display:block;padding:0;max-width:none}.preview{position:static;max-height:none;overflow:visible}.quote{border:0;padding:0;font-size:12px;line-height:1.35}.qjob{padding:8px 0}.qjob h4{margin:5px 0 1px;font-size:12px}.sign{margin-top:34px}.tot{break-inside:avoid;margin:8px 0 8px auto}.tot td{padding:2px 0}}
+</style>
+</head>
+<body>
+<div class="top"><h1>Handyman Quote Maker</h1><p>Pick a job, check the hours and wording, then print or save the quote as a PDF. Your details stay in this browser on this device.</p></div>
+<p id="nosave" class="lic" role="alert" hidden>This browser is not saving your details. Print or send the quote before you close the page.</p>
+<main class="wrap">
+<div class="edit">
+<section><h2>Your business</h2><div class="grid" id="biz">
+<label class="full">Business name<input data-k="name" autocomplete="organization"></label>
+<label class="full">Phone or email<input data-k="contact"></label>
+<label>Hourly rate ($)<input data-k="rate" type="number" min="0" step="1" inputmode="decimal"></label>
+<label>Minimum labor charge ($)<input data-k="min" type="number" min="0" step="1" inputmode="decimal"></label>
+<label>Materials markup (%)<input data-k="markup" type="number" min="0" step="1" inputmode="decimal"></label>
+<label>Deposit (% of materials)<input data-k="deposit" type="number" min="0" max="100" step="5" inputmode="decimal"></label>
+</div><p class="hint">Some states limit deposits or require a license above a certain job size. Check your state's rules.</p></section>
+<section><h2>Customer</h2><div class="grid" id="cust">
+<label>Customer name<input data-k="cname"></label>
+<label>Quote number<input data-k="qno"></label>
+<label class="full">Customer mobile number (used by Send as text)<input data-k="cphone" type="tel" inputmode="tel" autocomplete="off"></label>
+<label class="full">Job address<input data-k="addr"></label>
+<label>Quote date<input data-k="date" type="date"></label>
+<label>Good for (days)<input data-k="valid" type="number" min="1" step="1" inputmode="numeric"></label>
+</div></section>
+<section><h2>Jobs</h2>
+<div class="add"><label>Choose a job<select id="pick"></select></label><button class="main" id="addJob">Add job</button></div>
+<p class="hint">Hours are starting guesses. Change them to match the job in front of you.</p>
+<div id="jobs"></div></section>
+<section><h2>Terms on every quote</h2><label>One per line<textarea data-k="terms" id="terms" rows="6"></textarea></label></section>
+<p class="hint">These lines are plain-English starting points, not legal advice. Have a local attorney check anything you rely on.</p>
+</div>
+<div class="preview" id="preview">
+<div class="bar"><button class="main" id="print">Print or save as PDF</button><button id="send">Send as text</button><button id="fresh">Start a new quote</button></div>
+<p id="said" role="status"></p>
+<article class="quote" id="quote" aria-label="Quote preview"></article>
+</div>
+</main>
+<div class="phone"><span>Total <strong id="sum"></strong></span><a href="#preview">See quote</a></div>
+<footer class="foot">Want a copy that works offline on your computer? <a id="copy" href="https://chetanai.gumroad.com/l/hzhjvp?utm_source=webapp">Get the free file</a></footer>
+<script>
+"use strict";
+const JOBS=[
+{n:"Drywall patch",h:2.5,m:35,inc:["Cut back loose edges, patch, tape and sand up to two holes, each no bigger than a dinner plate","Prime the patched area"],asm:["The wall is dry and the cause of the damage is already fixed"],no:["Finish paint, or an exact match to old paint or texture","Repairs to pipes, wires or framing found inside the wall","Mold or asbestos testing or removal"]},
+{n:"TV mounting",h:1.5,m:0,inc:["Fix one bracket to the wall, hang one TV and level it","Plug in and tidy the visible cords"],asm:["The bracket fits the TV and the wall","There are wood studs where the TV will hang"],no:["Running power or cables inside the wall","Brick, tile, concrete or metal-stud walls","Patching holes from an earlier mount"]},
+{n:"Faucet replacement",h:2,m:25,lic:1,inc:["Remove the old faucet and fit the new one in the same holes","Connect new supply lines and check for leaks"],asm:["The shutoff valves under the sink close fully","The new faucet matches the existing holes"],no:["Replacing stuck valves or worn pipes","Drilling or repairing the sink or countertop","Drain or disposal work"]},
+{n:"Toilet replacement",h:2.5,m:35,lic:1,inc:["Remove the old toilet, set the new one with a new seal and supply line","Test several flushes and check for leaks"],asm:["The floor is solid and level","The floor flange is sound and at the right height"],no:["Repairs to the flange, drain or floor under the toilet","Clearing a blocked sewer line","Hauling away the old toilet, unless listed above"]},
+{n:"Ceiling fan swap",h:2.5,m:15,lic:1,inc:["Take down the existing fixture and put up one fan in the same place","Balance the fan and test every speed"],asm:["The ceiling box is rated to hold a fan","The ceiling can be reached from an 8 ft ladder"],no:["New wiring, switches or a replacement ceiling box","Ceiling patching or paint","Fixing faults found in the existing wiring"]},
+{n:"Interior door slab",h:3,m:25,inc:["Trim one door slab to fit, cut the hinge and latch recesses and hang it","Refit the hardware and check that it latches"],asm:["The existing frame is square and firmly fixed","The new slab is close to the old size"],no:["Rebuilding or replacing the frame or trim","Paint or stain","Changing the floor height or threshold"]},
+{n:"Tub or shower re-caulk",h:2,m:20,inc:["Cut out the old caulk, clean the joint and run new mildew-resistant caulk"],asm:["The wall and tub are solid and do not move","The shower stays dry for 24 hours after the work"],no:["Loose tiles, regrouting or wall repair","Water damage found behind the old caulk","Mold treatment beyond cleaning the joint"]},
+{n:"Flat-pack furniture assembly",h:2,m:0,inc:["Unbox and assemble one item using the maker's instructions","Attach the anti-tip strap when one is supplied and the wall allows it"],asm:["All parts are in the box and undamaged","The room is clear before I arrive"],no:["Waiting for or finding missing parts","Moving other furniture","Taking away the packaging, unless listed above"]},
+{n:"Floating shelves",h:1.5,m:20,inc:["Mark out, level and fix up to three shelves","Clean up dust from drilling"],asm:["The wall can carry the weight the customer plans to store","The customer confirms the height before I drill"],no:["Hidden pipes or wires that force a new position","Building or finishing custom shelves","Moving the shelves after the position is approved"]},
+{n:"Gate repair",h:2.5,m:40,inc:["Rehang one existing gate, replace its hinges or latch and adjust the swing"],asm:["Both gate posts are solid in the ground","The gate frame is strong enough to reuse"],no:["Replacing or resetting posts","Matching the stain or paint of an older fence","Finding property lines or getting permits"]}
+];
+const TERMS="Anything not written on this quote is extra. I will give you a price before I do it.\nIf I find hidden damage, I will stop, show you, and agree the next step with you first.\nThe materials deposit is due before I buy materials. The balance is due when the job is done.\nIf you supply the parts, they need to be complete and right for the job. A return trip may be charged.\nSales tax is not included. Work that needs a licensed trade is not included.";
+const KEY="handymanQuote10";
+const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const blank=()=>({cname:"",cphone:"",addr:"",qno:"1001",date:today(),valid:"14",jobs:[]});
+let S=Object.assign({name:"",contact:"",rate:"75",min:"120",markup:"15",deposit:"100",terms:TERMS},blank());
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){$("nosave").hidden=false}};
+const num=(v,max=1e6)=>{const n=parseFloat(v);return Number.isFinite(n)?Math.min(Math.max(n,0),max):0};
+const cents=v=>Math.round((v+Number.EPSILON)*100);
+const money=c=>(c/100).toLocaleString("en-US",{style:"currency",currency:"USD"});
+// All sums are in whole cents so the printed lines always add up.
+function calc(s){
+  const lines=s.jobs.map(j=>{const labor=cents(num(j.h)*num(s.rate));const mat=j.own?0:cents(num(j.m)*(1+num(s.markup)/100));return{labor,mat,sum:labor+mat}});
+  const labor=lines.reduce((a,l)=>a+l.labor,0),mat=lines.reduce((a,l)=>a+l.mat,0);
+  const top=lines.length?Math.max(0,cents(num(s.min))-labor):0;
+  const total=labor+mat+top,deposit=Math.round(mat*num(s.deposit,100)/100);
+  return{lines,labor,mat,top,total,deposit,balance:total-deposit};
+}
+const el=(t,txt,cls)=>{const e=document.createElement(t);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e};
+const rows=t=>String(t||"").split("\n").map(x=>x.trim()).filter(Boolean);
+const $=id=>document.getElementById(id);
+const nice=d=>{const x=new Date(d+"T12:00:00");return isNaN(x)?"":x.toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"})};
+function until(){const x=new Date(S.date+"T12:00:00");x.setDate(x.getDate()+Math.round(num(S.valid,3650)));return isNaN(x)?"":x.toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"})}
+function list(box,title,text,cls){const r=rows(text);if(!r.length)return;box.append(el("h4",title,cls));const u=el("ul");r.forEach(x=>u.append(el("li",x)));box.append(u)}
+function draw(){
+  const q=$("quote"),c=calc(S);q.replaceChildren();$("sum").textContent=money(c.total);$("said").textContent="";
+  const h=el("div",null,"qhead"),a=el("div"),b=el("div");
+  a.append(el("h2",S.name||"Your business name"));if(S.contact)a.append(el("p",S.contact));
+  b.append(el("h2","Quote "+S.qno),el("p",nice(S.date)));if(until())b.append(el("p","Good until "+until()));
+  h.append(a,b);q.append(h);
+  if(S.cname)q.append(el("p","For: "+S.cname));if(S.addr)q.append(el("p","At: "+S.addr));
+  if(!S.jobs.length){q.append(el("p","Add a job and the quote will appear here.","empty"));return}
+  S.jobs.forEach((j,i)=>{const d=el("div",null,"qjob"),r=el("div",null,"row"),l=c.lines[i];
+    r.append(el("h3",j.n),el("strong",money(l.sum),"num"));d.append(r);
+    d.append(el("p",j.own?"Labor "+money(l.labor)+". Customer supplies the materials.":l.mat?"Labor "+money(l.labor)+", materials "+money(l.mat):"Labor "+money(l.labor)));
+    list(d,"Included",j.inc);list(d,"This price assumes",j.asm);list(d,"Not included",j.no,"no");q.append(d)});
+  const t=el("table",null,"tot"),row=(x,y,k)=>{const r=el("tr",null,k);r.append(el("td",x),el("td",money(y)));t.append(r)};
+  row("Labor",c.labor);if(c.top)row("Added to reach minimum charge",c.top);if(c.mat)row("Materials",c.mat);row("Total",c.total,"big");
+  if(c.deposit){row("Materials deposit, due first",c.deposit);row("Balance when done",c.balance)}
+  q.append(t);const tm=rows(S.terms);if(tm.length){q.append(el("h3","Terms"));const u=el("ul");tm.forEach(x=>u.append(el("li",x)));q.append(u)}
+  const s=el("div",null,"sign");s.append(el("div","Customer signature"),el("div","Date"));q.append(s);
+}
+function field(j,k,txt,type){const l=el("label",txt),i=el(type==="area"?"textarea":"input");if(type==="number"){i.type="number";i.min=0;i.step=k==="h"?0.25:1;i.inputMode="decimal"}
+  i.value=j[k];i.addEventListener("input",()=>{j[k]=i.value;save();draw()});l.append(i);if(type==="area")l.className="full";return l}
+function editors(){
+  const box=$("jobs");box.replaceChildren();
+  S.jobs.forEach((j,i)=>{const d=el("div",null,"job"),h=el("header"),x=el("button","Remove","drop"),g=el("div",null,"grid");
+    x.setAttribute("aria-label","Remove "+j.n);x.onclick=()=>{S.jobs.splice(i,1);save();editors();draw()};
+    h.append(el("h3",j.n),x);d.append(h);
+    if(j.lic)d.append(el("p","Check first: some states and cities want a licensed trade for this job.","lic"));
+    const own=el("label",null,"full"),cb=el("input");cb.type="checkbox";cb.checked=!!j.own;cb.onchange=()=>{j.own=cb.checked;save();draw()};own.append(cb,"Customer supplies the materials");
+    g.append(field(j,"h","Labor hours","number"),field(j,"m","Your cost for materials ($)","number"),own);
+    const w=el("details"),wg=el("div",null,"grid");w.open=innerWidth>900;
+    wg.append(field(j,"inc","Included, one per line","area"),field(j,"asm","Assumes, one per line","area"),field(j,"no","Not included, one per line","area"));
+    w.append(el("summary","Edit the wording"),wg);d.append(g,w);box.append(d)});
+}
+function bind(){document.querySelectorAll("[data-k]").forEach(i=>{i.value=S[i.dataset.k]??"";i.oninput=()=>{S[i.dataset.k]=i.value;save();draw()}})}
+JOBS.forEach((j,i)=>{const o=el("option",j.n);o.value=i;$("pick").append(o)});
+$("addJob").onclick=()=>{const j=JOBS[$("pick").value];S.jobs.push({n:j.n,h:j.h,m:j.m,lic:j.lic,own:false,inc:j.inc.join("\n"),asm:j.asm.join("\n"),no:j.no.join("\n")});save();editors();draw()};
+const say=t=>$("said").textContent=t;
+$("print").onclick=()=>{
+  if(!S.jobs.length)return say("Add a job first.");
+  // Browsers inside Facebook and Instagram often ignore print, so say what to do.
+  if(!window.print||/FBAN|FBAV|Instagram/.test(navigator.userAgent))say("If nothing opens, use the menu to open this page in Safari or Chrome, or use Send as text.");
+  if(window.print)window.print()};
+function asText(){
+  const c=calc(S),o=[[S.name||"Quote",S.contact].filter(Boolean).join(", "),"Quote "+S.qno+", "+nice(S.date)];
+  const add=(t,x)=>{const r=rows(x);if(r.length)o.push(t+":",...r.map(y=>"- "+y))};
+  if(until())o.push("Good until "+until());if(S.cname)o.push("For: "+S.cname);if(S.addr)o.push("At: "+S.addr);
+  S.jobs.forEach((j,i)=>{o.push("",j.n+": "+money(c.lines[i].sum));if(j.own)o.push("Customer supplies the materials.");add("Included",j.inc);add("This price assumes",j.asm);add("Not included",j.no)});
+  o.push("","Labor: "+money(c.labor));if(c.top)o.push("Added to reach minimum charge: "+money(c.top));if(c.mat)o.push("Materials: "+money(c.mat));
+  o.push("TOTAL: "+money(c.total));if(c.deposit)o.push("Materials deposit, due first: "+money(c.deposit),"Balance when done: "+money(c.balance));
+  if(rows(S.terms).length){o.push("");add("Terms",S.terms)}
+  return o.join("\n");
+}
+$("send").onclick=async()=>{
+  if(!S.jobs.length)return say("Add a job first.");
+  const text=asText();
+  const phone=matchMedia("(pointer:coarse)").matches,to=S.cphone.replace(/[^\d+]/g,"");
+  if(phone&&to){const a=el("a");a.href="sms:"+to+"?&body="+encodeURIComponent(text);a.click();return say("Opening your messages app. If nothing opens, clear the customer's number and tap Send as text again.")}
+  if(phone&&navigator.share){try{await navigator.share({text});return}catch(e){if(e.name==="AbortError")return}}
+  try{await navigator.clipboard.writeText(text);say("Quote copied. Paste it into a text or email.")}catch(e){say("Your browser blocked copying. Use Print or save as PDF, or open this page in Safari or Chrome.")}};
+// Keep the referral tag so Gumroad can count where people came from.
+{const u=new URLSearchParams(location.search).get("utm_source");if(u)$("copy").search="?"+new URLSearchParams({utm_source:u.slice(0,40)})}
+$("fresh").onclick=()=>{if(S.jobs.length&&!confirm("Clear this customer and these jobs? Your business details stay."))return;const q=/^\d+$/.test(S.qno)?String(+S.qno+1):S.qno;Object.assign(S,blank(),{qno:q});save();bind();editors();draw()};
+bind();editors();draw();
+</script>
+</body>
+</html>
